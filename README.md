@@ -1,10 +1,5 @@
 # ProtonTank
 
-Branch|[![Travis CI logo](pics/TravisCI.png)](https://travis-ci.org)|[![Codecov logo](pics/Codecov.png)](https://www.codecov.io)
----|---|---
-`master`|[![Build Status](https://travis-ci.org/richelbilderbeek/ProtonTank.svg?branch=master)](https://travis-ci.org/richelbilderbeek/ProtonTank) | [![codecov.io](https://codecov.io/github/richelbilderbeek/ProtonTank/coverage.svg?branch=master)](https://codecov.io/github/richelbilderbeek/ProtonTank?branch=master)
-`develop`|[![Build Status](https://travis-ci.org/richelbilderbeek/ProtonTank.svg?branch=develop)](https://travis-ci.org/richelbilderbeek/ProtonTank) | [![codecov.io](https://codecov.io/github/richelbilderbeek/ProtonTank/coverage.svg?branch=develop)](https://codecov.io/github/richelbilderbeek/ProtonTank?branch=develop)
-
 Tank game, written in Processing.
 
 ![ProtonTank v1.0](docs/protontank_1_0.png)
@@ -32,7 +27,6 @@ Player 2 (right wheel of red tank):
  * `u`: move forward
  * `j`: shoot
  * `m`: move backward
-
 
 Player 3 (left wheel of blue tank):
 
