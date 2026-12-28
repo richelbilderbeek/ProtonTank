@@ -4,7 +4,8 @@ Tank game, written in Processing.
 
 ![ProtonTank v1.0](protontank_1_0.png)
 
-You can [play the game on its website](play.md).
+You can [play the game on its website](play.md)
+or at [itch.io](https://richelbilderbeek.itch.io/protontank).
 
 ## Gameplay
 
