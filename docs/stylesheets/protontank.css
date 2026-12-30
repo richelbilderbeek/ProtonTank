@@ -1,0 +1,65 @@
+/* The theme of the website matches the theme of the game:
+   the red and blue tank on black */
+
+:root {
+  --md-primary-fg-color: #000;
+  --md-primary-fg-color--light: #333;
+  --md-primary-fg-color--dark: #000;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #ff0000;
+}
+
+.md-footer,
+.md-footer-meta {
+  background: #000;
+}
+
+/* The title is the arena, with both tanks */
+.md-typeset h1 {
+  background:
+    url("../tank_red.svg") left 1rem center / 2.4rem 2.4rem no-repeat,
+    url("../tank_blue.svg") right 1rem center / 2.4rem 2.4rem no-repeat,
+    #000;
+  border-radius: 0.2rem;
+  color: #fff;
+  font-weight: bold;
+  padding: 1rem 4rem;
+  text-align: center;
+}
+
+@media (max-width: 45em) {
+  .md-typeset h1 {
+    font-size: 1.2rem;
+  }
+}
+
+.md-typeset h2 {
+  border-bottom: 0.15rem solid #ff0000;
+}
+
+.md-typeset h2:nth-of-type(even) {
+  border-bottom-color: #0000ff;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #0000ff;
+}
+
+.md-nav__item .md-nav__link--active {
+  color: #d00000;
+  font-weight: 700;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(odd)::marker {
+  color: #ff0000;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(even)::marker {
+  color: #0000ff;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #000;
+  color: #fff;
+}

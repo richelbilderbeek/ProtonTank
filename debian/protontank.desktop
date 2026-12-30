@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ProtonTank
+GenericName=Tank game
+Comment=Drive a tank together and shoot the other one
+Exec=/usr/games/protontank
+Icon=protontank
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=tank;teams;four players;

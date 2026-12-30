@@ -1,0 +1,17 @@
+Source: protontank
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/ProtonTank/
+Vcs-Git: https://github.com/richelbilderbeek/ProtonTank.git
+Vcs-Browser: https://github.com/richelbilderbeek/ProtonTank
+Rules-Requires-Root: no
+
+Package: protontank
+Architecture: all
+Depends: ${misc:Depends}, default-jre (>= 2:1.17), fonts-dejavu-core
+Description: tank game for two teams of two players
+ Each player controls one wheel of a tank and half of its cannon.
+ The goal is to shoot the tank of the other team.

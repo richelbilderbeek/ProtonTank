@@ -1,6 +1,11 @@
 {
-  "aliveStatusCodes": [0, 200, 403, 418, 429, 500, 503],
   "ignorePatterns": [
-    { "pattern": "^game/" }
-  ]
+    { "pattern": "^game/" },
+    { "pattern": "^https://richelbilderbeek.github.io/ProtonTank/protontank.deb$" },
+    { "pattern": "^https://richelbilderbeek.github.io/ProtonTank/protontank_windows.zip$" }
+  ],
+  "retryOn429": true,
+  "retryCount": 5,
+  "fallbackRetryDelay": "30s",
+  "aliveStatusCodes": [200, 206]
 }

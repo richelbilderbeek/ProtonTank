@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# './build.sh' has built the game already
+override_dh_auto_clean override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D debian/protontank.sh debian/protontank/usr/games/protontank
+	install -D -m 644 build/protontank.jar debian/protontank/usr/share/protontank/protontank.jar
+	install -D -m 644 build/core.jar debian/protontank/usr/share/protontank/core.jar
+	install -D -m 644 debian/protontank.desktop debian/protontank/usr/share/applications/protontank.desktop
+	install -D -m 644 docs/tank_red.svg debian/protontank/usr/share/icons/hicolor/scalable/apps/protontank.svg

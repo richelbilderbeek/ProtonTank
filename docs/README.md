@@ -1,44 +1,47 @@
 # ProtonTank
 
-Tank game, written in Processing.
+ProtonTank is a tank game for two teams of two players.
+It is one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games).
 
-![ProtonTank v1.0](protontank_1_0.png)
+![ProtonTank, version 1.4](screenshots/protontank_1_4.png)
 
-You can [play the game on its website](play.md)
-or at [itch.io](https://richelbilderbeek.itch.io/protontank).
+- [Play it in your browser](play.md)
+  or at [itch.io](https://richelbilderbeek.itch.io/protontank)
+- [Download the Windows version](https://richelbilderbeek.github.io/ProtonTank/protontank_windows.zip): unzip it and run `protontank.exe`
+- [Download the Debian package](https://richelbilderbeek.github.io/ProtonTank/protontank.deb), for Debian 13 and Ubuntu 24.04 or newer:
+  see [how to install it](#install-on-debian-and-ubuntu)
 
-## Gameplay
+ProtonTank is written in Processing.
 
-ProtonTank ('Processing Team Operation Tank') is a four-player game,
-in which a duo controls a tank and has to shoot the opponent tank.
+## How to play
+
+ProtonTank (short for 'Processing Team Operation Tank') is a four-player game,
+in which a duo controls a tank and has to shoot the tank of the other team.
 
 Controlling a tank is done as a team,
-as each player controls a wheel and the cannon.
-The tank will fire if both players want to fire
-and there is no bullet in the arena.
+as each player controls a wheel and half of the cannon.
 
-## Controls
+Player                      |Forward|Shoot|Backward
+----------------------------|-------|-----|--------
+Left wheel of the red tank  |`Q`    |`A`  |`Z`
+Right wheel of the red tank |`U`    |`J`  |`M`
+Left wheel of the blue tank |`R`    |`F`  |`V`
+Right wheel of the blue tank|`P`    |`;`  |`/`
 
-Player 1 (left wheel of red tank):
+A tank drives straight when both its wheels go the same way,
+and turns when only one wheel goes.
+A tank shoots when both players want to
+and its previous bullet has left the arena.
 
-- `q`: move forward
-- `a`: shoot
-- `z`: move backward
+## Install on Debian and Ubuntu
 
-Player 2 (right wheel of red tank):
+Download and install the package:
 
-- `u`: move forward
-- `j`: shoot
-- `m`: move backward
+```bash
+wget https://richelbilderbeek.github.io/ProtonTank/protontank.deb
+sudo apt install ./protontank.deb
+```
 
-Player 3 (left wheel of blue tank):
-
-- `r`: move forward
-- `f`: shoot
-- `v`: move backward
-
-Player 4 (right wheel of blue tank):
-
-- `p`: move forward
-- `;`: shoot
-- `/`: move backward
+Then start ProtonTank from the menu, or run `protontank`.
+Press Escape to quit.
+To remove it again, run `sudo apt remove protontank`.

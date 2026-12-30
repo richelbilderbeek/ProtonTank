@@ -1,0 +1,165 @@
+# Build the Linux, Debian and Windows versions of the game
+# and test these and the browser version
+#
+# All versions are uploaded as artifacts of this workflow.
+# This workflow is also called by create_zensical_website.yaml,
+# which puts the Debian and Windows versions on the website.
+name: Build game
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build_linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - run: ./download_processing.sh
+
+      - name: Build the game, with the Java it needs
+        run: |
+          mkdir -p sketch/protontank
+          cp protontank.pde sketch/protontank/
+          ./processing-4.3/processing-java --sketch="$PWD/sketch/protontank" --output="$PWD/protontank_linux" --export --variant linux-amd64
+
+      - run: sudo apt-get update
+      - run: sudo apt-get install --yes xauth xvfb
+
+      - name: The game must start and keep running
+        run: |
+          status=0
+          xvfb-run --auto-servernum timeout 8 ./protontank_linux/protontank || status=$?
+          test "${status}" -eq 124
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protontank_linux
+          path: protontank_linux
+          if-no-files-found: error
+
+  build_debian:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - run: sudo apt-get update
+      - run: sudo apt-get install --yes build-essential debhelper default-jdk desktop-file-utils lintian
+
+      - run: ./download_processing.sh
+      - run: ./build.sh
+
+      - run: desktop-file-validate debian/protontank.desktop
+      - run: dpkg-buildpackage --build=binary --no-sign
+
+      - name: Check the package for mistakes
+        run: lintian --fail-on error,warning ../protontank_*_all.deb
+
+      - name: Give the package a name without its version
+        run: cp ../protontank_*_all.deb protontank.deb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protontank_debian
+          path: protontank.deb
+          if-no-files-found: error
+
+  test_debian:
+    needs: build_debian
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ["debian:13", "ubuntu:24.04", "ubuntu:26.04"]
+    container: ${{ matrix.system }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: protontank_debian
+
+      - run: apt-get update
+
+      - name: The package must install
+        run: apt-get install --yes ./protontank.deb
+
+      - run: apt-get install --yes xauth xvfb
+
+      - name: The installed game must run on a screen
+        shell: bash
+        run: |
+          status=0
+          QT_QPA_PLATFORM=xcb xvfb-run --auto-servernum timeout 5 /usr/games/protontank || status=$?
+          test "${status}" -eq 124
+
+      - name: The package must uninstall
+        shell: bash
+        run: |
+          apt-get remove --yes protontank
+          test ! -e /usr/games/protontank
+
+  build_windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the game, with the Java it needs
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -OutFile processing.zip https://github.com/processing/processing4/releases/download/processing-1293-4.3/processing-4.3-windows-x64.zip
+          Expand-Archive processing.zip -DestinationPath .
+          New-Item -ItemType Directory sketch/protontank
+          Copy-Item protontank.pde sketch/protontank/
+          ./processing-4.3/processing-java.exe --sketch="$PWD/sketch/protontank" --output="$PWD/protontank_windows" --export --variant windows-amd64 | Out-Host
+          # Only needed to develop Java programs
+          Remove-Item -Recurse -ErrorAction Ignore protontank_windows/java/jmods, protontank_windows/java/include, protontank_windows/java/lib/src.zip
+          "{0:N0} MB" -f ((Get-ChildItem -Recurse protontank_windows | Measure-Object -Sum Length).Sum / 1MB)
+
+      - name: The game must start and keep running without Java or Processing being installed
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse processing-4.3, processing.zip
+          $env:PATH = "C:\Windows\System32;C:\Windows"
+          Remove-Item Env:JAVA_HOME -ErrorAction Ignore
+          # As when double-clicking it
+          Start-Process -WorkingDirectory protontank_windows -FilePath protontank_windows/protontank.exe
+          Start-Sleep -Seconds 15
+          # The game is run by its own Java
+          $game = Get-Process | Where-Object { $_.Path -like "$PWD\protontank_windows\*" }
+          $game | Format-Table Id, Path, MainWindowTitle
+          if (-not ($game | Where-Object { $_.Path -like "*\java*.exe" })) { exit 1 }
+          $game | Stop-Process -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protontank_windows
+          path: protontank_windows
+          if-no-files-found: error
+
+  test_play_page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - run: pip install opencv-python-headless playwright zensical
+      - run: playwright install --with-deps chromium
+      - run: ./scripts/add_game_to_website.sh
+      - run: zensical build --clean --strict
+
+      - name: Play the game on the website
+        run: |
+          mkdir www
+          mv site www/protontank
+          python -m http.server 8000 --directory www &
+          sleep 1
+          python scripts/test_play_page.py http://localhost:8000/protontank/play/

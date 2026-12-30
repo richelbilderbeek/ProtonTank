@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - master
+      - main
     paths:
       - .github/workflows/release_itch.yaml
-      - ProtonTank.pde
+      - protontank.pde
       - scripts/add_game_to_website.sh
 
 jobs:
